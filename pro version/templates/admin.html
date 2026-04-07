@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Admin Panel ⚙️</h2>
+
+<div class="cards">
+    <div class="card">👷 Electricians: {{ e }}</div>
+    <div class="card">📋 Jobs: {{ j }}</div>
+    <div class="card">✅ Tasks: {{ t }}</div>
+    <div class="card">📦 Materials: {{ m }}</div>
+</div>
+
+<h3>Admin Controls</h3>
+
+<a href="/electricians"><button>Manage Electricians</button></a>
+<a href="/jobs"><button>Manage Jobs</button></a>
+<a href="/tasks"><button>Manage Tasks</button></a>
+<a href="/materials"><button>Manage Materials</button></a>
+
+{% endblock %}

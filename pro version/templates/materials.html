@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Materials</h2>
+
+<div class="card">
+
+<form method="POST" action="/add_material">
+<input name="name" placeholder="Material" required>
+<input name="quantity" placeholder="Quantity" required>
+<input name="usage_details" placeholder="Usage" required>
+
+<button type="submit">Add Material</button>
+</form>
+
+</div>
+
+<div class="card">
+<table>
+<tr><th>ID</th><th>Name</th><th>Qty</th><th>Usage</th></tr>
+
+{% for m in data %}
+<tr>
+<td>{{ m[0] }}</td>
+<td>{{ m[1] }}</td>
+<td>{{ m[2] }}</td>
+<td>{{ m[3] }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% endblock %}

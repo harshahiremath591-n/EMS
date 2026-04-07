@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Electricians</h2>
+
+<div class="card">
+<form method="POST" action="/add_electrician">
+<input name="name" placeholder="Name">
+<input name="phone" placeholder="Phone">
+<input name="skill" placeholder="Skill">
+<button>Add</button>
+</form>
+
+<form method="GET">
+<input name="search" placeholder="Search">
+<button>Search 🔍</button>
+</form>
+</div>
+
+<table>
+{% for e in data %}
+<tr>
+<td>{{e[1]}}</td>
+<td><a href="/edit_electrician/{{e[0]}}">Edit</a></td>
+<td><a href="/delete_electrician/{{e[0]}}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}
