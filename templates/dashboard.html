@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>📊 Dashboard</h2>
+
+<div class="dashboard-grid">
+    <div class="card"><h3>👷 Electricians</h3><p>{{ e }}</p></div>
+    <div class="card"><h3>📋 Jobs</h3><p>{{ j }}</p></div>
+    <div class="card"><h3>✅ Tasks</h3><p>{{ t }}</p></div>
+    <div class="card"><h3>📦 Materials</h3><p>{{ m }}</p></div>
+    <div class="card"><h3>📈 Job Trends</h3><p>{{ job_trends }}</p></div>
+    <div class="card"><h3>👷‍♂️ Electrician Skills</h3><p>{{ skill_distribution }}</p></div>
+    <div class="card"><h3>📅 Upcoming Deadlines</h3><p>{{ upcoming_deadlines }}</p></div>
+    <div class="card"><h3>📊 Task Status</h3><p>{{ task_status }}</p></div>
+</div>
+
+<div class="card">
+    <canvas id="chart"></canvas>
+</div>
+
+<div class="card">
+    <canvas id="pieChart"></canvas>
+</div>
+
+<div class="card">
+    <canvas id="lineChart"></canvas>
+</div>
+
+<div class="card">
+<h3>Recent Jobs</h3>
+<table>
+<tr><th>Title</th><th>Location</th><th>Electrician</th></tr>
+
+{% for job in recent_jobs %}
+<tr>
+<td>{{ job[0] }}</td>
+<td>{{ job[1] }}</td>
+<td>{{ job[2] or "Not Assigned" }}</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+<head> <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> </head>
+{% endblock %}

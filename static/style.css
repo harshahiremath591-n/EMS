@@ -1,0 +1,280 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+}
+
+/* LOGIN PAGE */
+.login-body {
+    background: linear-gradient(135deg, #1abc9c, #2c3e50);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.login-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    background: #1abc9c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #16a085;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #2c3e50;
+    position: fixed;
+    padding-top: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #1abc9c;
+}
+
+/* MAIN */
+.main {
+    margin-left: 230px;
+    padding: 20px;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    padding: 20px;
+    margin: 10px;
+    display: inline-block;
+    border-radius: 10px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+button {
+    padding: 6px 10px;
+    border: none;
+    background: #1abc9c;
+    color: white;
+    border-radius: 5px;
+}
+/* ANIMATIONS */
+.card {
+    animation: fadeIn 0.6s ease-in;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.03);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+button {
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+/* DARK MODE */
+body.dark {
+    background: #121212;
+    color: white;
+}
+
+body.dark .card {
+    background: #1e1e1e;
+    color: white;
+}
+
+body.dark .sidebar {
+    background: #000;
+}
+
+.toggle-btn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: #1abc9c;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+/* MOBILE */
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .card {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+.dashboard-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #2c3e50;
+    position: fixed;
+    padding-top: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #1abc9c;
+}
+
+.main {
+    margin-left: 230px;
+    padding: 20px;
+}
+
+.card {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.toggle-btn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: #1abc9c;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Dark mode */
+body.dark {
+    background: #121212;
+    color: white;
+}
+
+body.dark .card {
+    background: #1e1e1e;
+}
+table {
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #1abc9c;
+    color: white;
+}
+
+.notification {
+    position: fixed;
+    top: 10px;
+    right: 60px;
+    background: #1abc9c;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    display: none;
+}
+
+table {
+    width: 100%;
+    background: #222;
+    color: white;
+}
+
+button {
+    background: #00c6ff;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.topbar {
+    position: fixed;
+    top: 0;
+    right: 20px;
+    color: white;
+}
+
+body { font-family: Arial; margin:0; background:#f4f6f9; }
+.sidebar { width:220px; height:100vh; background:#2c3e50; position:fixed; color:white; padding:20px;}
+.sidebar a { color:white; display:block; padding:10px; text-decoration:none;}
+.sidebar a:hover { background:#1abc9c;}
+.main { margin-left:240px; padding:20px;}
+.card { background:white; padding:15px; margin-bottom:20px; border-radius:10px;}
+button { background:#1abc9c; color:white; padding:8px;}
