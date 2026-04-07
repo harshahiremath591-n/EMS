@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Tasks</h2>
+
+<div class="card">
+
+<form method="POST" action="/add_task">
+
+<select name="job_id">
+{% for j in jobs %}
+<option value="{{ j[0] }}">{{ j[1] }}</option>
+{% endfor %}
+</select>
+
+<select name="electrician_id">
+{% for e in electricians %}
+<option value="{{ e[0] }}">{{ e[1] }}</option>
+{% endfor %}
+</select>
+
+<select name="status">
+<option>Pending</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+
+<button type="submit">Add Task</button>
+</form>
+
+</div>
+
+<div class="card">
+<table>
+<tr><th>ID</th><th>Job</th><th>Electrician</th><th>Status</th></tr>
+
+{% for t in data %}
+<tr>
+<td>{{ t[0] }}</td>
+<td>{{ t[1] }}</td>
+<td>{{ t[2] }}</td>
+<td>{{ t[3] }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% endblock %}

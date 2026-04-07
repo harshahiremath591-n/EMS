@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Edit Electrician</h2>
+
+<form method="POST">
+<input name="name" value="{{e[1]}}">
+<input name="phone" value="{{e[2]}}">
+<input name="skill" value="{{e[3]}}">
+<button type="submit">Update</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EMS Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- 🌙 Dark Mode -->
+<div class="toggle-btn" onclick="toggleDark()">🌙</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2 style="text-align:center;">⚡ EMS</h2>
+    <a href="/">🏠 Dashboard</a>
+    <a href="/electricians">👷 Electricians</a>
+    <a href="/jobs">📋 Jobs</a>
+    <a href="/tasks">✅ Tasks</a>
+    <a href="/materials">📦 Materials</a>
+    <a href="/admin">👑 Admin</a>
+    <a href="/admin">⚙️ Admin Panel</a>
+    <a href="/users">👤 Users</a>
+    <a href="/logout">🚪 Logout</a>
+    
+</div>
+
+<!-- Main -->
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- Notification -->
+<div class="topbar">
+    🔔 <span id="noti"></span>
+</div>
+
+<script>
+setInterval(() => {
+    fetch('/notifications')
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('noti').innerHTML =
+            data.notifications.map(n => `<div>${n[1]}</div>`).join('');
+    });
+}, 3000);
+</script>
+
+</body>
+</html>
